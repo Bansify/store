@@ -1,4 +1,4 @@
-# 🚀 SETUP & DEPLOYMENT GUIDE — Kiwi Store
+# 🚀 SETUP & DEPLOYMENT GUIDE — Bansify Store
 
 All infrastructure runs on **Cloudflare** (D1 + Workers + Pages + Edge Cache) and **GitHub Releases** (`Bansify/storefiles`) with zero credit-card-gated services.
 
@@ -25,7 +25,7 @@ npx wrangler d1 execute store --remote --file=../sql/00_d1_console_bootstrap.sql
 
 ## 2. Gothwad Accounts Registration (`Bansify/accounts`)
 
-Ensure the `kiwi-store` client and first-party `*.bansify.com` origins are registered in `Bansify/accounts`. All `*.bansify.com` origins share the `.bansify.com` SSO cookies automatically and can call `https://api.bansify.com/api/auth/*` with `credentials: 'include'`.
+Ensure the `bansify-store` client and first-party `*.bansify.com` origins are registered in `Bansify/accounts`. All `*.bansify.com` origins share the `.bansify.com` SSO cookies automatically and can call `https://api.bansify.com/api/auth/*` with `credentials: 'include'`.
 
 ---
 
@@ -44,8 +44,8 @@ npx wrangler secret put GITHUB_TOKEN
 
 ## 4. Deploy Worker & Pages
 
-### Deploy Worker (`kiwi-store-api`)
-`worker/wrangler.toml` includes active `routes = [...]` for all 4 production subdomains (`kiwistore`, `kiwiconsole`, `kiwiadmin`, `kiwiapp` `/api/*` on `zone_name = "bansify.com"`):
+### Deploy Worker (`bansify-store-api`)
+`worker/wrangler.toml` includes active `routes = [...]` for all 4 production subdomains (`store`, `storeconsole`, `storeadmin`, `storeapp` `/api/*` on `zone_name = "bansify.com"`):
 
 ```bash
 cd worker

@@ -1,6 +1,6 @@
-# Kiwi Store — Cloudflare D1 SQLite Migrations (`sql/`)
+# Bansify Store — Cloudflare D1 SQLite Migrations (`sql/`)
 
-This directory contains the idempotent SQLite migrations and official Gothwad ecosystem seeds for the **Kiwi Store** **Cloudflare D1** database (`store`, `a3dc3e71-cf89-4e0a-89d1-693fcf6f227a`).
+This directory contains the idempotent SQLite migrations and official Gothwad ecosystem seeds for the **Bansify Store** **Cloudflare D1** database (`store`, `a3dc3e71-cf89-4e0a-89d1-693fcf6f227a`).
 
 ## Files
 

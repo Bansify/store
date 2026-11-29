@@ -1,4 +1,4 @@
-# ✅ TASK TRACKER — Kiwi Store D1, F-Droid, Universal SSO & Fast Identity Startup
+# ✅ TASK TRACKER — Bansify Store D1, F-Droid, Universal SSO & Fast Identity Startup
 
 ## 1. Completed Milestones
 

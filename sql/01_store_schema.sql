@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════
--- Kiwi Store — Cloudflare D1 SQLite Schema + Ecosystem Seeds (v1)
+-- Bansify Store — Cloudflare D1 SQLite Schema + Ecosystem Seeds (v1)
 -- Database: `store` (a3dc3e71-cf89-4e0a-89d1-693fcf6f227a)
 -- CLI: npx wrangler d1 execute store --remote --file=sql/01_store_schema.sql
 -- Note: Pure D1-compatible SQLite DDL + seed statements.
@@ -231,18 +231,18 @@ INSERT OR IGNORE INTO apps (
   rating_avg, rating_count, downloads_count, featured
 ) VALUES
   (
-    'app-kiwi-store',
+    'app-bansify-store',
     'dev-gothwad',
     'com.gothwad.store',
-    'Kiwi Store',
+    'Bansify Store',
     'tools',
     'app',
     'published',
     'Official Android app store for the Gothwad ecosystem with SHA-256 verified APK releases.',
-    'Kiwi Store is the official Android client for discovering, installing, and updating verified applications across the Gothwad ecosystem.',
+    'Bansify Store is the official Android client for discovering, installing, and updating verified applications across the Gothwad ecosystem.',
     'https://store.bansify.com/assets/icon-512.png',
     '#2f7d4f',
-    '["store","official","gothwad","kiwi"]',
+    '["store","official","gothwad","bansify"]',
     'support@bansify.com',
     'https://store.bansify.com',
     'https://store.bansify.com/privacy',
@@ -260,7 +260,7 @@ INSERT OR IGNORE INTO apps (
     'app',
     'published',
     'Unified single sign-on, multi-account switcher, and security key manager for Gothwad services.',
-    'Manage your Gothwad identity, active sessions, OAuth 2.0 PKCE authorizations, and up to 6 simultaneous accounts across Kiwi Store, Gothwad Mail, and Gothwad Cloud.',
+    'Manage your Gothwad identity, active sessions, OAuth 2.0 PKCE authorizations, and up to 6 simultaneous accounts across Bansify Store, Gothwad Mail, and Gothwad Cloud.',
     'https://store.bansify.com/assets/icon-512.png',
     '#0ea5e9',
     '["accounts","security","sso","gothwad"]',
@@ -342,8 +342,8 @@ INSERT OR IGNORE INTO app_releases (
   permissions, changelog, review_status, review_note, is_live, downloads
 ) VALUES
   (
-    'rel-kiwi-store-1',
-    'app-kiwi-store',
+    'rel-bansify-store-1',
+    'app-bansify-store',
     1,
     '1.0.0',
     'github',
@@ -354,7 +354,7 @@ INSERT OR IGNORE INTO app_releases (
     26,
     35,
     '["android.permission.INTERNET","android.permission.REQUEST_INSTALL_PACKAGES"]',
-    'Initial production release of Kiwi Store for Android with Gothwad Accounts PKCE sign-in and SHA-256 package verification.',
+    'Initial production release of Bansify Store for Android with Gothwad Accounts PKCE sign-in and SHA-256 package verification.',
     'approved',
     'Verified first-party Gothwad release',
     1,
@@ -438,5 +438,5 @@ INSERT OR IGNORE INTO app_releases (
   );
 
 INSERT OR IGNORE INTO app_screenshots (id, app_id, url, provider, sort_order) VALUES
-  ('shot-kiwi-store-1', 'app-kiwi-store', 'https://store.bansify.com/assets/icon-512.png', 'd1', 0),
-  ('shot-kiwi-store-2', 'app-kiwi-store', 'https://store.bansify.com/assets/icon-192.png', 'd1', 1);
+  ('shot-bansify-store-1', 'app-bansify-store', 'https://store.bansify.com/assets/icon-512.png', 'd1', 0),
+  ('shot-bansify-store-2', 'app-bansify-store', 'https://store.bansify.com/assets/icon-192.png', 'd1', 1);

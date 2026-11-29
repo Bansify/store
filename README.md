@@ -1,13 +1,13 @@
-# 🥝 Kiwi Store — Gothwad Android App Store Ecosystem
+# 🥝 Bansify Store — Gothwad Android App Store Ecosystem
 
-A single codebase powering all **4 web surfaces** of the Kiwi Store platform (`src/`) plus the **Cloudflare D1 + Edge Cache Worker API** (`worker/`):
+A single codebase powering all **4 web surfaces** of the Bansify Store platform (`src/`) plus the **Cloudflare D1 + Edge Cache Worker API** (`worker/`):
 
 | Surface | Default Domain | Purpose |
 |---|---|---|
-| **Kiwi Store** | `https://store.bansify.com` | Public Android app & game store (Kiwi Store D1 + F-Droid Open Source catalog, search, details, reviews, library, wishlist, direct APK downloads) |
-| **Kiwi Console** | `https://storeconsole.bansify.com` | Developer portal (free registration, app creation, APK upload to GitHub Releases with auto-manifest inspection, D1 + Edge Cache WebP image uploads, review replies, analytics) |
-| **Kiwi Admin** | `https://storeadmin.bansify.com` | Moderation dashboard (manual APK review queue, approve/reject, suspend/restore, abuse reports) |
-| **Kiwi Store App** | `https://store.bansify.com` | Landing page to download the native Kiwi Store Android client APK (`com.gothwad.store`) |
+| **Bansify Store** | `https://store.bansify.com` | Public Android app & game store (Bansify Store D1 + F-Droid Open Source catalog, search, details, reviews, library, wishlist, direct APK downloads) |
+| **Bansify Console** | `https://storeconsole.bansify.com` | Developer portal (free registration, app creation, APK upload to GitHub Releases with auto-manifest inspection, D1 + Edge Cache WebP image uploads, review replies, analytics) |
+| **Bansify Admin** | `https://storeadmin.bansify.com` | Moderation dashboard (manual APK review queue, approve/reject, suspend/restore, abuse reports) |
+| **Bansify Store App** | `https://store.bansify.com` | Landing page to download the native Bansify Store Android client APK (`com.gothwad.store`) |
 
 The native Android client lives in [`Bansify/storeapp`](https://github.com/Bansify/storeapp) and communicates with this same Worker API (`/api/*`).
 
@@ -21,7 +21,7 @@ The native Android client lives in [`Bansify/storeapp`](https://github.com/Bansi
 |---|---|
 | [`docs/SETUP.md`](docs/SETUP.md) | Step-by-step Cloudflare D1, Worker, and Pages deployment guide |
 | [`docs/KIWI_MIGRATION.md`](docs/KIWI_MIGRATION.md) | Domain, Cloudflare D1 binding, and Worker route configuration reference |
-| [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md) | Third-party developer guide for publishing Android apps on Kiwi Store |
+| [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md) | Third-party developer guide for publishing Android apps on Bansify Store |
 | [`sql/README.md`](sql/README.md) | Idempotent Cloudflare D1 SQLite migrations (`00_d1_console_bootstrap.sql`, `01_store_schema.sql`) |
 | [`PLAN.md`](PLAN.md) | Architecture, decoupled startup model, D1 schema, API endpoints, and security specification |
 | [`TASK.md`](TASK.md) | Completed engineering milestones and verification checklist |

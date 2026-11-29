@@ -80,7 +80,7 @@ test('future domain change is a single variable, not a code change', () => {
   const brand = resolveBrand({ VITE_APP_DOMAIN: 'example.test', VITE_APP_NAME: 'Demo Store' });
   assert.equal(brand.appName, 'Demo Store');
   for (const mode of SITE_MODES) {
-    assert.equal(brand.siteUrls[mode], `https://${DEFAULT_SITE_HOSTS[mode]}.kiwi.example`);
+    assert.equal(brand.siteUrls[mode], `https://${DEFAULT_SITE_HOSTS[mode]}.bansify.example`);
   }
   assert.equal(htmlTokens(brand).STORE_URL, 'https://store.example.test');
   assert.equal(modeForHost('storeadmin.example.test', brand), 'admin');
@@ -127,7 +127,7 @@ test('manifest, SEO copy and index.html tokens all follow the app name', () => {
 test('index.html itself hardcodes no brand name and no domain', () => {
   const html = read('index.html');
   assert.doesNotMatch(html, /gothwadtech\.com/i);
-  assert.doesNotMatch(html, /Kiwi|Gothwad/);
+  assert.doesNotMatch(html, /Bansify|Gothwad/);
 });
 
 test('app and worker source hardcode no production URL', () => {

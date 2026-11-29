@@ -1,6 +1,6 @@
-# 🥝 KIWI STORE — Domain, D1 & SSO Configuration Reference
+# 🥝 BANSIFY STORE — Domain, D1 & SSO Configuration Reference
 
-This document summarizes the production domain mapping, Cloudflare D1 binding, Worker routes, and brand configuration for **Kiwi Store**.
+This document summarizes the production domain mapping, Cloudflare D1 binding, Worker routes, and brand configuration for **Bansify Store**.
 
 ---
 
@@ -20,7 +20,7 @@ All four subdomains are single-level subdomains covered by Cloudflare Universal 
 ## 2. Cloudflare D1 & Worker Routes (`worker/wrangler.toml`)
 
 ```toml
-name = "kiwi-store-api"
+name = "bansify-store-api"
 main = "src/index.ts"
 compatibility_date = "2025-02-01"
 keep_vars = true
