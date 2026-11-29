@@ -27,11 +27,11 @@ function walk(dir) {
   });
 }
 
-test('default brand is Kiwi Store on the kiwi* hostnames', () => {
+test('default brand is Bansify Store on the store* hostnames', () => {
   const brand = resolveBrand({});
-  assert.equal(brand.appName, 'Kiwi Store');
-  assert.equal(brand.shortName, 'Kiwi');
-  assert.equal(brand.oauthClientId, 'kiwi-store');
+  assert.equal(brand.appName, 'Bansify Store');
+  assert.equal(brand.shortName, 'Bansify');
+  assert.equal(brand.oauthClientId, 'bansify-store');
   assert.equal(brand.accountsApiUrl, 'https://api.bansify.com');
   assert.equal(brand.accountsSignInUrl, 'https://accounts.bansify.com');
   assert.deepEqual(brand.siteUrls, {
@@ -41,10 +41,10 @@ test('default brand is Kiwi Store on the kiwi* hostnames', () => {
     storeapp: 'https://store.bansify.com',
   });
   assert.deepEqual(DEFAULT_SITE_HOSTS, {
-    store: 'kiwistore',
-    console: 'kiwiconsole',
-    admin: 'kiwiadmin',
-    storeapp: 'kiwiapp',
+    store: 'store',
+    console: 'storeconsole',
+    admin: 'storeadmin',
+    storeapp: 'store',
   });
 });
 
@@ -58,48 +58,48 @@ test('old Gothwad Store hostnames are gone from the defaults', () => {
 test('worker env (no VITE_ prefix) resolves the same four sites', () => {
   const brand = resolveBrand(
     {
-      APP_NAME: 'Kiwi Store',
+      APP_NAME: 'Bansify Store',
       APP_DOMAIN: 'bansify.com',
-      STORE_HOST: 'kiwistore',
-      CONSOLE_HOST: 'kiwiconsole',
-      ADMIN_HOST: 'kiwiadmin',
-      STOREAPP_HOST: 'kiwiapp',
+      STORE_HOST: 'store',
+      CONSOLE_HOST: 'storeconsole',
+      ADMIN_HOST: 'storeadmin',
+      STOREAPP_HOST: 'store',
       AUTH_SIGNIN_URL: 'https://accounts.bansify.com',
       AUTH_HUB_URL: 'https://api.bansify.com',
-      OAUTH_CLIENT_ID: 'kiwi-store',
+      OAUTH_CLIENT_ID: 'bansify-store',
     },
     { prefix: '' },
   );
   assert.equal(brand.siteUrls.console, 'https://storeconsole.bansify.com');
   assert.equal(brand.accountsHost, 'accounts.bansify.com');
   assert.equal(brand.accountsApiUrl, 'https://api.bansify.com');
-  assert.equal(brand.oauthClientId, 'kiwi-store');
+  assert.equal(brand.oauthClientId, 'bansify-store');
 });
 
 test('future domain change is a single variable, not a code change', () => {
-  const brand = resolveBrand({ VITE_APP_DOMAIN: 'kiwi.example', VITE_APP_NAME: 'Demo Store' });
+  const brand = resolveBrand({ VITE_APP_DOMAIN: 'example.test', VITE_APP_NAME: 'Demo Store' });
   assert.equal(brand.appName, 'Demo Store');
   for (const mode of SITE_MODES) {
     assert.equal(brand.siteUrls[mode], `https://${DEFAULT_SITE_HOSTS[mode]}.kiwi.example`);
   }
-  assert.equal(htmlTokens(brand).STORE_URL, 'https://kiwistore.kiwi.example');
-  assert.equal(modeForHost('kiwiadmin.kiwi.example', brand), 'admin');
+  assert.equal(htmlTokens(brand).STORE_URL, 'https://store.example.test');
+  assert.equal(modeForHost('storeadmin.example.test', brand), 'admin');
 });
 
 test('a full URL override wins over host + domain', () => {
   const brand = resolveBrand({
-    VITE_APP_DOMAIN: 'kiwi.example',
+    VITE_APP_DOMAIN: 'example.test',
     VITE_CONSOLE_URL: 'https://console.other-zone.dev/',
   });
   assert.equal(brand.siteUrls.console, 'https://console.other-zone.dev');
   assert.equal(brand.siteHosts.console, 'console.other-zone.dev');
-  assert.equal(brand.siteUrls.store, 'https://kiwistore.kiwi.example');
+  assert.equal(brand.siteUrls.store, 'https://store.example.test');
 });
 
 test('hostname detection follows the configured hosts (no hardcoded prefixes)', () => {
   const brand = resolveBrand({});
   assert.equal(modeForHost('storeadmin.bansify.com', brand), 'admin');
-  assert.equal(modeForHost('KIWISTORE.bansify.com.', brand), 'store');
+  assert.equal(modeForHost('STORE.bansify.com.', brand), 'store');
   assert.equal(modeForHost('store.bansify.com', brand), 'storeapp');
   assert.equal(modeForHost('anything.pages.dev', brand), null);
   // Legacy domains are not matched as production surfaces; preview/local gating relies on this.
@@ -148,17 +148,17 @@ test('app and worker source hardcode no production URL', () => {
   }
 });
 
-test('worker config uses the kiwi hosts and keeps the same worker name', () => {
+test('worker config uses the store hosts and keeps the same worker name', () => {
   const toml = read('worker/wrangler.toml');
   assert.match(toml, /^name = "store"$/m, 'Worker ka naam "store" hi rehna chahiye');
   for (const [key, value] of Object.entries({
-    APP_NAME: 'Kiwi Store',
+    APP_NAME: 'Bansify Store',
     APP_DOMAIN: 'bansify.com',
-    STORE_HOST: 'kiwistore',
-    CONSOLE_HOST: 'kiwiconsole',
-    ADMIN_HOST: 'kiwiadmin',
-    STOREAPP_HOST: 'kiwiapp',
-    OAUTH_CLIENT_ID: 'kiwi-store',
+    STORE_HOST: 'store',
+    CONSOLE_HOST: 'storeconsole',
+    ADMIN_HOST: 'storeadmin',
+    STOREAPP_HOST: 'store',
+    OAUTH_CLIENT_ID: 'bansify-store',
   })) {
     assert.match(toml, new RegExp(`^${key} = "${value}"$`, 'm'), `${key} should be ${value}`);
   }

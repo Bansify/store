@@ -55,7 +55,7 @@ test('worker/wrangler.toml wires active routes for all 4 domains, exact D1 store
   assert.match(wrangler, /database_id\s*=\s*"a3dc3e71-cf89-4e0a-89d1-693fcf6f227a"/);
   assert.match(wrangler, /keep_vars\s*=\s*true/);
   assert.match(wrangler, /routes\s*=\s*\[/);
-  for (const host of ['kiwistore', 'kiwiconsole', 'kiwiadmin', 'kiwiapp']) {
+  for (const host of ['store', 'storeconsole', 'storeadmin', 'store']) {
     assert.match(
       wrangler,
       new RegExp(`pattern\\s*=\\s*"${host}\\.gothwadtech\\.com\\/api\\/\\*"[^}]*zone_name\\s*=\\s*"gothwadtech\\.com"`),

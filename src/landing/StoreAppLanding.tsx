@@ -12,7 +12,7 @@ import {
 } from '../lib/config';
 
 /**
- * Store App landing page (kiwiapp.*) — dedicated download page for the native Android client.
+ * Store App landing page (storeapp.*) — dedicated download page for the native Android client.
  * Brand and domain names come from shared/brand.ts rather than hardcoded strings.
  */
 export default function StoreAppLanding() {

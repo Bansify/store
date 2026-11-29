@@ -56,7 +56,7 @@ function stubFetch(url) {
 }
 
 const CASES = [
-  { name: 'store (kiwistore)', url: 'https://store.bansify.com/', expect: ['Kiwi Store', 'Suggested for you', 'Top charts'], both: ['aria-label="Primary"', 'safe-bottom fixed inset-x-0 bottom-0', 'hidden items-center gap-0.5 lg:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
+  { name: 'store (kiwistore)', url: 'https://store.bansify.com/', expect: ['Bansify Store', 'Suggested for you', 'Top charts'], both: ['aria-label="Primary"', 'safe-bottom fixed inset-x-0 bottom-0', 'hidden items-center gap-0.5 lg:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
   { name: 'app detail', url: 'https://store.bansify.com/app/com.gothwad.store', expect: ['About this app', 'Ratings & reviews', 'Install'], both: ['fixed inset-x-0 bottom-[68px]', 'hidden flex-wrap gap-3 sm:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
   { name: 'library', url: 'https://store.bansify.com/library', expect: ['My library', 'Wishlist'], forbidRequests: ['/api/dev/', '/api/admin/'] },
   { name: 'console (kiwiconsole)', url: 'https://storeconsole.bansify.com/', expect: ['Dashboard', 'Your apps', 'Total downloads'], both: ['aria-label="Open console menu"', 'sticky top-0 hidden h-dvh w-[268px]', 'divide-y divide-white/[0.06] md:hidden'], forbidRequests: ['/api/admin/'] },
@@ -72,7 +72,7 @@ const CASES = [
       if (path.startsWith('/api/me')) return new Promise(() => {}); // never resolves during test window
       return stubFetch(url);
     },
-    expect: ['Kiwi Store', 'Suggested for you', 'Top charts'],
+    expect: ['Bansify Store', 'Suggested for you', 'Top charts'],
     forbidRequests: ['/api/dev/', '/api/admin/'],
   },
   {

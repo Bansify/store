@@ -147,6 +147,6 @@ export async function ipHash(req: Request): Promise<string> {
     req.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ??
     '0.0.0.0';
   const day = new Date().toISOString().slice(0, 10);
-  const hex = await sha256Hex(new TextEncoder().encode(`${ip}:${day}:kiwi-store`));
+  const hex = await sha256Hex(new TextEncoder().encode(`${ip}:${day}:bansify-store`));
   return hex.slice(0, 24);
 }

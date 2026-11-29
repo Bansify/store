@@ -77,10 +77,10 @@ function HomeSkeleton() {
 export function HomePage({ navigate, kind }: { navigate: (p: string) => void; kind?: 'app' | 'game' }) {
   const { apps, categories, catalogStatus } = useApp();
   const published = apps.filter((a) => a.status === 'published' && (!kind || a.kind === kind));
-  const kiwiApps = published.filter((a) => !isFdroidApp(a));
+  const storeApps = published.filter((a) => !isFdroidApp(a));
   const fdroidApps = published.filter((a) => isFdroidApp(a));
   const hero = published.filter((a) => a.featured === 'hero');
-  const top = [...(kiwiApps.length >= 4 ? kiwiApps : published)].sort((a, b) => b.downloadsCount - a.downloadsCount);
+  const top = [...(storeApps.length >= 4 ? storeApps : published)].sort((a, b) => b.downloadsCount - a.downloadsCount);
   const rated = [...published].sort((a, b) => b.ratingAvg - a.ratingAvg);
   const fresh = [...published].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const open = (a: StoreAppType) => navigate(`/app/${a.packageName}`);
@@ -201,11 +201,11 @@ export function ListPage({
   apps: StoreAppType[];
   sub?: string;
 }) {
-  const [sourceFilter, setSourceFilter] = useState<'all' | 'kiwi' | 'fdroid'>('all');
-  const hasKiwi = apps.some((a) => !isFdroidApp(a));
+  const [sourceFilter, setSourceFilter] = useState<'all' | 'bansify' | 'fdroid'>('all');
+  const hasStore = apps.some((a) => !isFdroidApp(a));
   const hasFdroid = apps.some((a) => isFdroidApp(a));
   const visible = apps.filter((a) => {
-    if (sourceFilter === 'kiwi') return !isFdroidApp(a);
+    if (sourceFilter === 'bansify') return !isFdroidApp(a);
     if (sourceFilter === 'fdroid') return isFdroidApp(a);
     return true;
   });
@@ -217,11 +217,11 @@ export function ListPage({
           <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
           {sub && <p className="mt-1.5 text-sm text-neutral-400">{sub}</p>}
         </div>
-        {hasKiwi && hasFdroid && (
+        {hasStore && hasFdroid && (
           <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] p-1">
             {([
               ['all', 'All sources'],
-              ['kiwi', 'Bansify Store'],
+              ['bansify', 'Bansify Store'],
               ['fdroid', 'F-Droid FOSS'],
             ] as const).map(([id, label]) => (
               <button

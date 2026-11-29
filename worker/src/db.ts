@@ -225,7 +225,7 @@ export async function ensureSchema(db: D1Database, env: Env = {}): Promise<void>
       `Official Android app store for the ${brand.ecosystemName} ecosystem with SHA-256 verified APK releases.`,
       `${brand.appName} is the official Android client for discovering, installing, and updating verified applications across the ${brand.ecosystemName} ecosystem.`,
       '#2f7d4f',
-      '["store","official","bansify","kiwi"]',
+      '["store","official","bansify"]',
       storeUrl,
       4.9,
       24,

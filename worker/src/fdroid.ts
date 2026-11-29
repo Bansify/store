@@ -183,7 +183,7 @@ async function fetchJsonCached<T>(url: string, ttlSeconds = 3600, timeoutMs = 30
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      headers: { Accept: 'application/json', 'User-Agent': 'KiwiStore-Worker/1.0' },
+      headers: { Accept: 'application/json', 'User-Agent': 'BansifyStore-Worker/1.0' },
       signal: ctrl.signal,
     });
     if (!res.ok) return null;
