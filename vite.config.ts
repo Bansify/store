@@ -7,15 +7,15 @@ import { manifestFor, renderIndexHtml, resolveBrand } from './shared/brand.ts';
 import type { Brand } from './shared/brand.ts';
 
 /**
- * Single Cloudflare Pages build serving all 4 custom domains (kiwistore /
- * kiwiconsole / kiwiadmin / kiwiapp). Brand names and domains resolve from
+ * Single Cloudflare Pages build serving all 4 custom domains (store /
+ * storeconsole / storeadmin / storeapp). Brand names and domains resolve from
  * shared/brand.ts and environment variables.
  * In local dev, /api is proxied to the local Wrangler Worker on port 8787.
  */
 function brandPlugin(brand: Brand): Plugin {
   const manifest = () => `${JSON.stringify(manifestFor(brand), null, 2)}\n`;
   return {
-    name: 'kiwi-brand',
+    name: 'bansify-brand',
     // Replace %TOKEN% placeholders in index.html using the resolved brand config.
     transformIndexHtml: {
       order: 'pre',

@@ -341,7 +341,7 @@ export async function handleAuthExchange(req: Request, env: Env): Promise<Respon
   const base = authHubOrigin(env);
   const payload = JSON.stringify({
     grant_type: 'authorization_code',
-    client_id: env.OAUTH_CLIENT_ID ?? 'kiwi-store',
+    client_id: env.OAUTH_CLIENT_ID ?? 'bansify-store',
     code: body.code,
     redirect_uri: body.redirectUri ?? body.redirect_uri,
     code_verifier: body.codeVerifier ?? body.code_verifier,

@@ -1,13 +1,13 @@
-# 🧑‍💻 DEVELOPER GUIDE — Publishing Android Apps on Kiwi Store
+# 🧑‍💻 DEVELOPER GUIDE — Publishing Android Apps on Bansify Store
 
-Anyone with a **Gothwad Account** can publish Android apps and games on **Kiwi Store** for free.
+Anyone with a **Gothwad Account** can publish Android apps and games on **Bansify Store** for free.
 
 ---
 
 ## 1. Register as a Developer
 
 1. Open **`https://storeconsole.bansify.com`**.
-2. If you are already signed in to any Gothwad service (`accounts`, `mail`, `kiwistore`), your session is detected automatically via silent SSO. Otherwise, click **Sign in**.
+2. If you are already signed in to any Gothwad service (`accounts`, `mail`, `store`), your session is detected automatically via silent SSO. Otherwise, click **Sign in**.
 3. Complete the one-time developer registration form (Display Name, Organization Name, Support Email, optional Website). There are no registration fees.
 
 ---
@@ -28,9 +28,9 @@ Anyone with a **Gothwad Account** can publish Android apps and games on **Kiwi S
 ## 3. Upload an APK & Submit for Review
 
 1. Open the **Releases** tab for your app and select your signed `.apk` file (`<= 50 MB`).
-2. Kiwi Console automatically inspects the binary `AndroidManifest.xml` inside the APK to pre-fill `packageName`, `versionCode`, `versionName`, `minSdk`, `targetSdk`, and requested Android permissions.
+2. Bansify Console automatically inspects the binary `AndroidManifest.xml` inside the APK to pre-fill `packageName`, `versionCode`, `versionName`, `minSdk`, `targetSdk`, and requested Android permissions.
 3. Add release notes (changelog) and upload the APK. Live byte-level upload progress is shown while the Worker uploads the binary to GitHub Releases (`Bansify/storefiles`).
-4. Click **Submit for review** to send the release to the Kiwi Admin moderation queue.
+4. Click **Submit for review** to send the release to the Bansify Admin moderation queue.
 
 ---
 
@@ -38,4 +38,4 @@ Anyone with a **Gothwad Account** can publish Android apps and games on **Kiwi S
 
 - **Manual Moderation**: Every APK release is reviewed before going live to ensure the app launches properly, metadata is accurate, and requested permissions match the app's functionality.
 - **Zero Piracy / Malware**: Pirated, modded, or malicious APKs are rejected and result in developer suspension.
-- **Listing Updates & Analytics**: Text and screenshot updates can be saved at any time. In Kiwi Console you can view daily download charts, reply to user reviews, and unpublish or relist your app whenever needed.
+- **Listing Updates & Analytics**: Text and screenshot updates can be saved at any time. In Bansify Console you can view daily download charts, reply to user reviews, and unpublish or relist your app whenever needed.

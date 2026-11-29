@@ -36,7 +36,7 @@ export const API_BASE = BRAND.apiBase;
 export const SITE_URLS: Record<SiteMode, string> = BRAND.siteUrls;
 export const SITE_HOSTS: Record<SiteMode, string> = BRAND.siteHosts;
 
-export const SITE_MODE_STORAGE_KEY = 'kiwi-site-mode';
+export const SITE_MODE_STORAGE_KEY = 'bansify-site-mode';
 
 function isSiteMode(value: string | null): value is SiteMode {
   return SITE_MODES.some((m) => m.id === value);

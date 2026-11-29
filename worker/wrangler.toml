@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════════
-# Kiwi Store API Worker — Cloudflare Workers + Cloudflare D1 (`store`)
+# Bansify Store API Worker — Cloudflare Workers + Cloudflare D1 (`store`)
 #
 # Secrets (set via Dashboard or `wrangler secret put`):
 #   wrangler secret put GITHUB_FILES_TOKEN
@@ -22,8 +22,8 @@ database_name = "store"
 database_id = "a3dc3e71-cf89-4e0a-89d1-693fcf6f227a"
 
 [vars]
-APP_NAME = "Kiwi Store"
-APP_SHORT_NAME = "Kiwi"
+APP_NAME = "Bansify Store"
+APP_SHORT_NAME = "Bansify"
 ECOSYSTEM_NAME = "Bansify"
 APP_DOMAIN = "bansify.com"
 STOREAPP_PACKAGE = "com.gothwad.store"
@@ -38,7 +38,7 @@ AUTH_HUB_URL = "https://api.bansify.com"
 ACCOUNTS_API_URL = "https://api.bansify.com"
 AUTH_SIGNIN_URL = "https://accounts.bansify.com"
 ACCOUNTS_WEB_URL = "https://accounts.bansify.com"
-OAUTH_CLIENT_ID = "kiwi-store"
+OAUTH_CLIENT_ID = "bansify-store"
 ADMIN_USERNAMES = "pawan"
 
 GITHUB_FILES_OWNER = "Bansify"

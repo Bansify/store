@@ -232,7 +232,7 @@ async function githubUploadApk(
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'kiwi-store-worker',
+    'User-Agent': 'bansify-store-worker',
   };
   const tag = `${packageName}@${versionCode}`;
   let response = await fetch(`${base}/releases/tags/${encodeURIComponent(tag)}`, { headers });

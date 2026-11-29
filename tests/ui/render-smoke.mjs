@@ -15,14 +15,14 @@ const bundleUrl = pathToFileURL(`${dist}/assets/${bundle}`).href;
 
 const now = new Date().toISOString();
 const app = {
-  id: 'app-1', packageName: 'com.gothwad.store', name: 'Kiwi Store', developerId: 'dev-1',
-  developerName: 'Kiwi Tech', developerVerified: true, category: 'tools', kind: 'app',
+  id: 'app-1', packageName: 'com.gothwad.store', name: 'Bansify Store', developerId: 'dev-1',
+  developerName: 'Bansify Tech', developerVerified: true, category: 'tools', kind: 'app',
   status: 'published', shortDesc: 'Discover apps', fullDesc: 'Full description here.',
   iconUrl: '/assets/icon-512.png', iconColor: '#0284c7', screenshots: ['/assets/icon-512.png'],
   tags: ['store'], supportEmail: 'support@example.test', ratingAvg: 4.6, ratingCount: 120,
   downloadsCount: 25000, featured: 'hero', createdAt: now, updatedAt: now,
 };
-const app2 = { ...app, id: 'app-2', packageName: 'com.gothwad.browser', name: 'Kiwi Browser', category: 'browser', featured: undefined, kind: 'app' };
+const app2 = { ...app, id: 'app-2', packageName: 'com.gothwad.browser', name: 'Bansify Browser', category: 'browser', featured: undefined, kind: 'app' };
 const release = {
   id: 'rel-1', appId: 'app-1', versionCode: 12, versionName: '1.2.0', apkProvider: 'github',
   apkKey: 'k', apkUrl: 'https://files.test/a.apk', apkSizeBytes: 5242880,
@@ -30,9 +30,9 @@ const release = {
   isLive: true, createdAt: now, downloads: 900,
 };
 const review = { id: 'rev-1', appId: 'app-1', userId: 'u1', username: 'amit', rating: 5, body: 'Great app', createdAt: now };
-const developer = { id: 'dev-1', userId: 'u1', username: 'pawan', displayName: 'Pawan', orgName: 'Kiwi Tech', supportEmail: 'pawan@example.test', verified: true, createdAt: now };
-const submission = { id: 'sub-1', appId: 'app-1', appName: 'Kiwi Store', packageName: 'com.gothwad.store', developerId: 'dev-1', developerName: 'Kiwi Tech', releaseId: 'rel-1', versionName: '1.2.0', versionCode: 12, apkSizeBytes: 5242880, apkProvider: 'github', status: 'pending', submittedAt: now };
-const report = { id: 'rep-1', appId: 'app-1', appName: 'Kiwi Store', reporter: 'amit', reason: 'Broken', details: 'Crashes', status: 'open', createdAt: now };
+const developer = { id: 'dev-1', userId: 'u1', username: 'pawan', displayName: 'Pawan', orgName: 'Bansify Tech', supportEmail: 'pawan@example.test', verified: true, createdAt: now };
+const submission = { id: 'sub-1', appId: 'app-1', appName: 'Bansify Store', packageName: 'com.gothwad.store', developerId: 'dev-1', developerName: 'Bansify Tech', releaseId: 'rel-1', versionName: '1.2.0', versionCode: 12, apkSizeBytes: 5242880, apkProvider: 'github', status: 'pending', submittedAt: now };
+const report = { id: 'rep-1', appId: 'app-1', appName: 'Bansify Store', reporter: 'amit', reason: 'Broken', details: 'Crashes', status: 'open', createdAt: now };
 const categories = [{ slug: 'tools', name: 'Tools', kind: 'both', icon: 'Wrench' }, { slug: 'browser', name: 'Browsers', kind: 'app', icon: 'Globe' }];
 
 const json = (body, status = 200) =>
@@ -56,14 +56,14 @@ function stubFetch(url) {
 }
 
 const CASES = [
-  { name: 'store (kiwistore)', url: 'https://store.bansify.com/', expect: ['Kiwi Store', 'Suggested for you', 'Top charts'], both: ['aria-label="Primary"', 'safe-bottom fixed inset-x-0 bottom-0', 'hidden items-center gap-0.5 lg:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
+  { name: 'store (store)', url: 'https://store.bansify.com/', expect: ['Bansify Store', 'Suggested for you', 'Top charts'], both: ['aria-label="Primary"', 'safe-bottom fixed inset-x-0 bottom-0', 'hidden items-center gap-0.5 lg:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
   { name: 'app detail', url: 'https://store.bansify.com/app/com.gothwad.store', expect: ['About this app', 'Ratings & reviews', 'Install'], both: ['fixed inset-x-0 bottom-[68px]', 'hidden flex-wrap gap-3 sm:flex'], forbidRequests: ['/api/dev/', '/api/admin/'] },
   { name: 'library', url: 'https://store.bansify.com/library', expect: ['My library', 'Wishlist'], forbidRequests: ['/api/dev/', '/api/admin/'] },
-  { name: 'console (kiwiconsole)', url: 'https://storeconsole.bansify.com/', expect: ['Dashboard', 'Your apps', 'Total downloads'], both: ['aria-label="Open console menu"', 'sticky top-0 hidden h-dvh w-[268px]', 'divide-y divide-white/[0.06] md:hidden'], forbidRequests: ['/api/admin/'] },
+  { name: 'console (storeconsole)', url: 'https://storeconsole.bansify.com/', expect: ['Dashboard', 'Your apps', 'Total downloads'], both: ['aria-label="Open console menu"', 'sticky top-0 hidden h-dvh w-[268px]', 'divide-y divide-white/[0.06] md:hidden'], forbidRequests: ['/api/admin/'] },
   { name: 'console releases', url: 'https://storeconsole.bansify.com/apps/app-1/releases', expect: ['Upload a new release', 'Release history'], forbidRequests: ['/api/admin/'] },
   { name: 'console stats', url: 'https://storeconsole.bansify.com/stats', expect: ['Statistics', 'Downloads (7 days)'], forbidRequests: ['/api/admin/'] },
-  { name: 'admin (kiwiadmin)', url: 'https://storeadmin.bansify.com/', expect: ['Review queue', 'Approve and publish', 'In queue'], both: ['aria-label="Open menu"', 'hidden h-dvh w-[268px] shrink-0 flex-col border-r'] },
-  { name: 'store app landing (kiwiapp)', url: 'https://store.bansify.com/', expect: ['in one place.', 'Download the APK', 'Are you a developer?'], both: ['safe-bottom sticky bottom-0', 'lg:grid-cols-2'] },
+  { name: 'admin (storeadmin)', url: 'https://storeadmin.bansify.com/', expect: ['Review queue', 'Approve and publish', 'In queue'], both: ['aria-label="Open menu"', 'hidden h-dvh w-[268px] shrink-0 flex-col border-r'] },
+  { name: 'store app landing (storeapp)', url: 'https://store.bansify.com/', expect: ['in one place.', 'Download the APK', 'Are you a developer?'], both: ['safe-bottom sticky bottom-0', 'lg:grid-cols-2'] },
   {
     name: 'store catalog independent of slow auth',
     url: 'https://store.bansify.com/',
@@ -72,7 +72,7 @@ const CASES = [
       if (path.startsWith('/api/me')) return new Promise(() => {}); // never resolves during test window
       return stubFetch(url);
     },
-    expect: ['Kiwi Store', 'Suggested for you', 'Top charts'],
+    expect: ['Bansify Store', 'Suggested for you', 'Top charts'],
     forbidRequests: ['/api/dev/', '/api/admin/'],
   },
   {

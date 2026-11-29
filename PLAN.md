@@ -1,6 +1,6 @@
-# 📐 ARCHITECTURE & SPECIFICATION — Kiwi Store (`Bansify/store`)
+# 📐 ARCHITECTURE & SPECIFICATION — Bansify Store (`Bansify/store`)
 
-This document specifies the system architecture, decoupled startup model, Cloudflare D1 schema, API surface, authentication model, and storage design for **Kiwi Store**.
+This document specifies the system architecture, decoupled startup model, Cloudflare D1 schema, API surface, authentication model, and storage design for **Bansify Store**.
 
 ---
 
@@ -10,12 +10,12 @@ All four web domains are served from a single Vite + React 19 build (`src/`) and
 
 | Surface | Production Host | Mode ID | Description |
 |---|---|---|---|
-| **Kiwi Store** | `store.bansify.com` | `store` | Consumer app & game catalog, F-Droid open-source catalog, search, reviews, library, wishlist |
-| **Kiwi Console** | `storeconsole.bansify.com` | `console` | Developer registration, app management, APK & WebP uploads, release submissions, stats |
-| **Kiwi Admin** | `storeadmin.bansify.com` | `admin` | Release moderation queue, app suspension/restoration, abuse report resolution |
-| **Kiwi Store App** | `store.bansify.com` | `storeapp` | Download landing page for the native Android client (`com.gothwad.store`) |
+| **Bansify Store** | `store.bansify.com` | `store` | Consumer app & game catalog, F-Droid open-source catalog, search, reviews, library, wishlist |
+| **Bansify Console** | `storeconsole.bansify.com` | `console` | Developer registration, app management, APK & WebP uploads, release submissions, stats |
+| **Bansify Admin** | `storeadmin.bansify.com` | `admin` | Release moderation queue, app suspension/restoration, abuse report resolution |
+| **Bansify Store App** | `store.bansify.com` | `storeapp` | Download landing page for the native Android client (`com.gothwad.store`) |
 
-In `worker/wrangler.toml`, active custom domain routes bind `/api/*` across all four hosts to the `kiwi-store-api` Worker on `zone_name = "bansify.com"`.
+In `worker/wrangler.toml`, active custom domain routes bind `/api/*` across all four hosts to the `bansify-store-api` Worker on `zone_name = "bansify.com"`.
 
 ---
 

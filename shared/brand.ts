@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-// KIWI STORE — Single source of truth for brand names and domains.
+// BANSIFY STORE — Single source of truth for brand names and domains.
 //
 // Rule: never hardcode domain names or brand labels in components, Worker
 // routes, or HTML. Everything resolves from here and can be overridden via
@@ -30,8 +30,8 @@ export const DEFAULT_SITE_HOSTS: Record<SiteMode, string> = {
 };
 
 export const BRAND_DEFAULTS = {
-  appName: 'Kiwi Store',
-  shortName: 'Kiwi',
+  appName: 'Bansify Store',
+  shortName: 'Bansify',
   appDomain: 'bansify.com',
   /** Parent ecosystem name across Mail, Drive, Store, and Accounts. */
   ecosystemName: 'Bansify',
@@ -39,7 +39,7 @@ export const BRAND_DEFAULTS = {
   storeappPackage: 'com.bansify.store',
   accountsApiUrl: 'https://api.bansify.com',
   accountsSignInUrl: 'https://accounts.bansify.com',
-  oauthClientId: 'kiwi-store',
+  oauthClientId: 'bansify-store',
   apiBase: '/api',
 } as const;
 

@@ -21,7 +21,7 @@ export type { AppState, NewReleaseInput };
 export type AuthStatus = 'loading' | 'authenticated' | 'anonymous' | 'unavailable';
 export type SectionStatus = 'idle' | 'loading' | 'ready' | 'unavailable';
 
-const LS_KEY = 'kiwi-store-state-v1';
+const LS_KEY = 'bansify-store-state-v1';
 let memoryDemoUser: BansifyUser | null = null;
 
 interface Ctx extends AppState {

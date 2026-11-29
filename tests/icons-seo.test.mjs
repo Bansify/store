@@ -81,8 +81,8 @@ function hasVisibleRgbaPixel(data) {
 
 test('PWA manifest references present, correctly sized, visible web icons', () => {
   const manifest = defaultManifest;
-  assert.equal(manifest.name, 'Kiwi Store');
-  assert.equal(manifest.short_name, 'Kiwi');
+  assert.equal(manifest.name, 'Bansify Store');
+  assert.equal(manifest.short_name, 'Bansify');
   assert.ok(manifest.icons.length >= 5);
 
   for (const icon of manifest.icons) {

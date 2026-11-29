@@ -95,12 +95,12 @@ test('Public Store Catalog endpoints satisfy web and Android storeapp contracts'
   );
   assert.equal(byPkgRes.status, 200);
   const byPkg = await byPkgRes.json();
-  assert.equal(byPkg.app.id, 'app-kiwi-store');
+  assert.equal(byPkg.app.id, 'app-bansify-store');
   assert.equal(byPkg.app.packageName, 'com.gothwad.store');
   assert.equal(byPkg.app.featured, 'hero');
   assert.equal(byPkg.liveRelease.isLive, true);
   assert.equal(byPkg.liveRelease.reviewStatus, 'approved');
-  assert.equal(byPkg.liveRelease.apkUrl, '/api/download/rel-kiwi-store-1');
+  assert.equal(byPkg.liveRelease.apkUrl, '/api/download/rel-bansify-store-1');
   assert.ok(byPkg.screenshots.length >= 2);
   env.DB.close();
 });
@@ -245,7 +245,7 @@ test('Store User Actions: wishlist, library, reviews with live rating recalculat
   const authHeaders = { Authorization: 'Bearer tok-rahul', 'Content-Type': 'application/json' };
 
   const wishAdd = await worker.fetch(
-    new Request('https://store.bansify.com/api/store/apps/app-kiwi-store/wishlist', {
+    new Request('https://store.bansify.com/api/store/apps/app-bansify-store/wishlist', {
       method: 'POST',
       headers: authHeaders,
     }),
@@ -255,10 +255,10 @@ test('Store User Actions: wishlist, library, reviews with live rating recalculat
   const wishList = await (
     await worker.fetch(new Request('https://store.bansify.com/api/store/wishlist', { headers: authHeaders }), env)
   ).json();
-  assert.deepEqual(wishList.appIds, ['app-kiwi-store']);
+  assert.deepEqual(wishList.appIds, ['app-bansify-store']);
 
   await worker.fetch(
-    new Request('https://store.bansify.com/api/store/apps/app-kiwi-store/wishlist', {
+    new Request('https://store.bansify.com/api/store/apps/app-bansify-store/wishlist', {
       method: 'DELETE',
       headers: authHeaders,
     }),
@@ -284,7 +284,7 @@ test('Store User Actions: wishlist, library, reviews with live rating recalculat
   assert.deepEqual(libList.appIds, ['app-gothwad-mail']);
 
   const revAdd = await worker.fetch(
-    new Request('https://store.bansify.com/api/store/apps/app-kiwi-store/reviews', {
+    new Request('https://store.bansify.com/api/store/apps/app-bansify-store/reviews', {
       method: 'POST',
       headers: authHeaders,
       body: JSON.stringify({ rating: 5, title: 'Superb', body: 'Fast and clean D1 store!' }),
@@ -293,13 +293,13 @@ test('Store User Actions: wishlist, library, reviews with live rating recalculat
   );
   assert.equal(revAdd.status, 200);
   const appAfterRev = await env.DB.prepare('SELECT rating_avg, rating_count FROM apps WHERE id = ?')
-    .bind('app-kiwi-store')
+    .bind('app-bansify-store')
     .first();
   assert.equal(appAfterRev.rating_count, 1);
   assert.equal(appAfterRev.rating_avg, 5);
 
   const revDel = await worker.fetch(
-    new Request('https://store.bansify.com/api/store/apps/app-kiwi-store/reviews', {
+    new Request('https://store.bansify.com/api/store/apps/app-bansify-store/reviews', {
       method: 'DELETE',
       headers: authHeaders,
     }),
@@ -307,12 +307,12 @@ test('Store User Actions: wishlist, library, reviews with live rating recalculat
   );
   assert.equal(revDel.status, 200);
   const appAfterDel = await env.DB.prepare('SELECT rating_avg, rating_count FROM apps WHERE id = ?')
-    .bind('app-kiwi-store')
+    .bind('app-bansify-store')
     .first();
   assert.equal(appAfterDel.rating_count, 0);
 
   const repRes = await worker.fetch(
-    new Request('https://store.bansify.com/api/store/apps/app-kiwi-store/report', {
+    new Request('https://store.bansify.com/api/store/apps/app-bansify-store/report', {
       method: 'POST',
       headers: authHeaders,
       body: JSON.stringify({ reason: 'Other', details: 'Test report' }),

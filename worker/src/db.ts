@@ -218,20 +218,20 @@ export async function ensureSchema(db: D1Database, env: Env = {}): Promise<void>
 
   const officialApps = [
     [
-      'app-kiwi-store',
+      'app-bansify-store',
       brand.storeappPackage,
       brand.appName,
       'tools',
       `Official Android app store for the ${brand.ecosystemName} ecosystem with SHA-256 verified APK releases.`,
       `${brand.appName} is the official Android client for discovering, installing, and updating verified applications across the ${brand.ecosystemName} ecosystem.`,
       '#2f7d4f',
-      '["store","official","bansify","kiwi"]',
+      '["store","official","bansify"]',
       storeUrl,
       4.9,
       24,
       1250,
       'hero',
-      'rel-kiwi-store-1',
+      'rel-bansify-store-1',
       `https://github.com/${brand.ecosystemName}Tech/storeapp/releases/latest/download/app-release.apk`,
       8945120,
       'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',

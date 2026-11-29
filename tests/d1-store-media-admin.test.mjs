@@ -54,7 +54,7 @@ test('D1 Image Storage + Cloudflare Edge Cache CDN: upload, SHA-256 dedupe, magi
   assert.equal(up1.status, 200);
   const up1Body = await up1.json();
   assert.equal(up1Body.provider, 'd1');
-  assert.match(up1Body.url, /^https:\/\/kiwistore\.gothwadtech\.com\/api\/images\/img-[^?]+\?v=[0-9a-f]{12}$/);
+  assert.match(up1Body.url, /^https:\/\/store\.gothwadtech\.com\/api\/images\/img-[^?]+\?v=[0-9a-f]{12}$/);
 
   // Duplicate upload returns exact same image id without duplicating row
   const form2 = new FormData();

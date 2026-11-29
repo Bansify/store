@@ -1,18 +1,18 @@
-# 🤝 HANDOVER — Kiwi Store (`Bansify/store`)
+# 🤝 HANDOVER — Bansify Store (`Bansify/store`)
 
-This document provides the complete technical and operational handover for the **Kiwi Store** web and API monorepo.
+This document provides the complete technical and operational handover for the **Bansify Store** web and API monorepo.
 
 ---
 
 ## 1. Platform Overview
 
-Kiwi Store is the Android app distribution platform for the **Gothwad** ecosystem. Both official Gothwad apps and third-party developer apps are published through Kiwi Console, reviewed in Kiwi Admin, and distributed alongside open-source F-Droid packages.
+Bansify Store is the Android app distribution platform for the **Gothwad** ecosystem. Both official Gothwad apps and third-party developer apps are published through Bansify Console, reviewed in Bansify Admin, and distributed alongside open-source F-Droid packages.
 
 ### Four Web Surfaces + Shared Worker API
-1. **Kiwi Store (`https://store.bansify.com`)** — Public store for browsing, searching, reviewing, and downloading Android APKs (both first-party/developer D1 apps and F-Droid open-source apps).
-2. **Kiwi Console (`https://storeconsole.bansify.com`)** — Self-serve developer portal for registering a developer profile, creating apps, inspecting and uploading APKs, uploading WebP icons/screenshots/banners, replying to reviews, and viewing download analytics.
-3. **Kiwi Admin (`https://storeadmin.bansify.com`)** — Moderation dashboard for reviewing pending APK submissions, approving or rejecting releases, suspending or restoring apps, and resolving abuse reports.
-4. **Kiwi Store App (`https://store.bansify.com`)** — Download landing page for the native Android client (`com.gothwad.store`, hosted in [`Bansify/storeapp`](https://github.com/Bansify/storeapp)).
+1. **Bansify Store (`https://store.bansify.com`)** — Public store for browsing, searching, reviewing, and downloading Android APKs (both first-party/developer D1 apps and F-Droid open-source apps).
+2. **Bansify Console (`https://storeconsole.bansify.com`)** — Self-serve developer portal for registering a developer profile, creating apps, inspecting and uploading APKs, uploading WebP icons/screenshots/banners, replying to reviews, and viewing download analytics.
+3. **Bansify Admin (`https://storeadmin.bansify.com`)** — Moderation dashboard for reviewing pending APK submissions, approving or rejecting releases, suspending or restoring apps, and resolving abuse reports.
+4. **Bansify Store App (`https://store.bansify.com`)** — Download landing page for the native Android client (`com.gothwad.store`, hosted in [`Bansify/storeapp`](https://github.com/Bansify/storeapp)).
 
 ---
 
