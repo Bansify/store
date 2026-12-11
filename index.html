@@ -31,7 +31,28 @@
     <meta name="twitter:image" content="%ICON_URL%" />
     <meta name="twitter:image:alt" content="%APP_NAME% app icon" />
     <title>%SEO_TITLE%</title>
-  </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kiwi Store",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "Web",
+  "url": "https://store.bansify.com/",
+  "description": "Kiwi Store — the Bansify ecosystem app store for Android.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Bansify",
+    "url": "https://bansify.com/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Bansify",
+    "url": "https://bansify.com/"
+  }
+}
+  </script>
+</head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
