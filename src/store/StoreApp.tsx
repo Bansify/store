@@ -160,8 +160,8 @@ function DetailPage({
   const stats: [string, string][] = [
     [app.ratingAvg.toFixed(1), fdroid ? 'FOSS rating' : `${formatCount(app.ratingCount)} reviews`],
     [fdroid ? (app.license || 'FOSS') : formatCount(app.downloadsCount), fdroid ? 'License' : 'Downloads'],
-    [rel ? formatBytes(rel.apkSizeBytes) : '—', 'Size'],
-    [rel ? `v${rel.versionName}` : '—', 'Version'],
+    [rel ? formatBytes(rel.apkSizeBytes) : '-', 'Size'],
+    [rel ? `v${rel.versionName}` : '-', 'Version'],
   ];
 
   return (

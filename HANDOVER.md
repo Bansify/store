@@ -1,4 +1,4 @@
-# 🤝 HANDOVER — Bansify Store (`Bansify/store`)
+# 🤝 HANDOVER - Bansify Store (`Bansify/store`)
 
 This document provides the complete technical and operational handover for the **Bansify Store** web and API monorepo.
 
@@ -9,10 +9,10 @@ This document provides the complete technical and operational handover for the *
 Bansify Store is the Android app distribution platform for the **Gothwad** ecosystem. Both official Gothwad apps and third-party developer apps are published through Bansify Console, reviewed in Bansify Admin, and distributed alongside open-source F-Droid packages.
 
 ### Four Web Surfaces + Shared Worker API
-1. **Bansify Store (`https://store.bansify.com`)** — Public store for browsing, searching, reviewing, and downloading Android APKs (both first-party/developer D1 apps and F-Droid open-source apps).
-2. **Bansify Console (`https://storeconsole.bansify.com`)** — Self-serve developer portal for registering a developer profile, creating apps, inspecting and uploading APKs, uploading WebP icons/screenshots/banners, replying to reviews, and viewing download analytics.
-3. **Bansify Admin (`https://storeadmin.bansify.com`)** — Moderation dashboard for reviewing pending APK submissions, approving or rejecting releases, suspending or restoring apps, and resolving abuse reports.
-4. **Bansify Store App (`https://store.bansify.com`)** — Download landing page for the native Android client (`com.gothwad.store`, hosted in [`Bansify/storeapp`](https://github.com/Bansify/storeapp)).
+1. **Bansify Store (`https://store.bansify.com`)** - Public store for browsing, searching, reviewing, and downloading Android APKs (both first-party/developer D1 apps and F-Droid open-source apps).
+2. **Bansify Console (`https://storeconsole.bansify.com`)** - Self-serve developer portal for registering a developer profile, creating apps, inspecting and uploading APKs, uploading WebP icons/screenshots/banners, replying to reviews, and viewing download analytics.
+3. **Bansify Admin (`https://storeadmin.bansify.com`)** - Moderation dashboard for reviewing pending APK submissions, approving or rejecting releases, suspending or restoring apps, and resolving abuse reports.
+4. **Bansify Store App (`https://store.bansify.com`)** - Download landing page for the native Android client (`com.gothwad.store`, hosted in [`Bansify/storeapp`](https://github.com/Bansify/storeapp)).
 
 ---
 
@@ -43,9 +43,9 @@ Bansify Store is the Android app distribution platform for the **Gothwad** ecosy
 
 ## 3. Repository Layout
 
-- `shared/brand.ts` — Single source of truth for brand names, domains, and surface URLs.
-- `sql/` — `00_d1_console_bootstrap.sql`, `01_store_schema.sql`, and `sql/README.md`.
-- `tools/local-d1.mjs` — Local Cloudflare D1 simulator built on `node:sqlite` (`DatabaseSync`).
-- `worker/` — Modular Cloudflare Worker API (`index.ts`, `types.ts`, `http.ts`, `db.ts`, `mappers.ts`, `auth.ts`, `fdroid-data.ts`, `fdroid.ts`, `routes/store-public.ts`, `routes/store-user.ts`, `routes/media.ts`, `routes/console.ts`, `routes/admin.ts`).
-- `src/` — React 19 + TypeScript + Tailwind CSS v4 frontend (`lib/auth.ts`, `lib/authuser.ts`, `lib/sessionClient.ts`, `lib/api.ts`, `lib/appState.ts`, `lib/AppContext.tsx`, `shared/`, `store/`, `console/`, `admin/`, `landing/`).
-- `tests/` — Automated unit, integration, F-Droid, SSO, startup/resilience, file-size, and JSDOM UI smoke tests.
+- `shared/brand.ts` - Single source of truth for brand names, domains, and surface URLs.
+- `sql/` - `00_d1_console_bootstrap.sql`, `01_store_schema.sql`, and `sql/README.md`.
+- `tools/local-d1.mjs` - Local Cloudflare D1 simulator built on `node:sqlite` (`DatabaseSync`).
+- `worker/` - Modular Cloudflare Worker API (`index.ts`, `types.ts`, `http.ts`, `db.ts`, `mappers.ts`, `auth.ts`, `fdroid-data.ts`, `fdroid.ts`, `routes/store-public.ts`, `routes/store-user.ts`, `routes/media.ts`, `routes/console.ts`, `routes/admin.ts`).
+- `src/` - React 19 + TypeScript + Tailwind CSS v4 frontend (`lib/auth.ts`, `lib/authuser.ts`, `lib/sessionClient.ts`, `lib/api.ts`, `lib/appState.ts`, `lib/AppContext.tsx`, `shared/`, `store/`, `console/`, `admin/`, `landing/`).
+- `tests/` - Automated unit, integration, F-Droid, SSO, startup/resilience, file-size, and JSDOM UI smoke tests.

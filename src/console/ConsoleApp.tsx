@@ -86,7 +86,7 @@ function StatsPage() {
       <div className="mb-6 grid grid-cols-2 gap-3.5 xl:grid-cols-4">
         <StatCard
           label="Downloads (7 days)"
-          value={statsLoading || statsError ? '—' : formatCount(weekTotal)}
+          value={statsLoading || statsError ? '-' : formatCount(weekTotal)}
           sub="Across your apps"
           icon={Download}
         />

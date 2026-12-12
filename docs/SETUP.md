@@ -1,4 +1,4 @@
-# 🚀 SETUP & DEPLOYMENT GUIDE — Bansify Store
+# 🚀 SETUP & DEPLOYMENT GUIDE - Bansify Store
 
 All infrastructure runs on **Cloudflare** (D1 + Workers + Pages + Edge Cache) and **GitHub Releases** (`Bansify/storefiles`) with zero credit-card-gated services.
 

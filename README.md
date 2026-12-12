@@ -1,4 +1,4 @@
-# 🥝 Bansify Store — Gothwad Android App Store Ecosystem
+# 🥝 Bansify Store - Gothwad Android App Store Ecosystem
 
 A single codebase powering all **4 web surfaces** of the Bansify Store platform (`src/`) plus the **Cloudflare D1 + Edge Cache Worker API** (`worker/`):
 

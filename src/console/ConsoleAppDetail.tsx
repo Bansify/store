@@ -362,7 +362,7 @@ export function AppDetail({ app, navigate, tab }: { app: StoreAppType; navigate:
               <div><label className={labelCls}>Release notes</label><textarea disabled={releaseBusy} rows={3} value={ver.changelog} onChange={(event) => setVer({ ...ver, changelog: event.target.value })} className={inputCls} placeholder="What is new in this version?" /></div>
               <div className="border-t border-white/[0.06] pt-4">
                 {releaseBusy && <div className="mb-3">
-                  <div className="flex justify-between text-xs text-neutral-400"><span>{uploadPct === null ? 'Finalizing release…' : uploadPct >= 100 ? 'Upload received — validating and saving release…' : 'Uploading APK securely…'}</span><span>{uploadPct ?? 100}%</span></div>
+                  <div className="flex justify-between text-xs text-neutral-400"><span>{uploadPct === null ? 'Finalizing release…' : uploadPct >= 100 ? 'Upload received - validating and saving release…' : 'Uploading APK securely…'}</span><span>{uploadPct ?? 100}%</span></div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-emerald-500 transition-[width]" style={{ width: `${uploadPct ?? 100}%` }} /></div>
                   <p className="mt-2 text-[11px] leading-relaxed text-neutral-500">Keep this tab open until the release is created. If the connection drops, selecting the same APK and trying again is safe.</p>
                 </div>}
@@ -418,7 +418,7 @@ export function AppDetail({ app, navigate, tab }: { app: StoreAppType; navigate:
                         <td className="px-3 py-3 text-right">
                           {release.reviewStatus === 'pending' && app.status !== 'in_review'
                             ? <button onClick={() => { setError(''); void submitForReview(app.id, release.id).then(() => setMsg('Submitted for review. Once an admin approves it, this version will go live.')).catch((reason: Error) => setError(reason.message)); }} className="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-semibold text-black transition hover:bg-amber-400">Submit for review</button>
-                            : <span className="text-xs text-neutral-600">—</span>}
+                            : <span className="text-xs text-neutral-600">-</span>}
                         </td>
                       </tr>))}
                     </tbody>

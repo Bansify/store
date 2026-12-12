@@ -1,4 +1,4 @@
-# 🥝 BANSIFY STORE — Domain, D1 & SSO Configuration Reference
+# 🥝 BANSIFY STORE - Domain, D1 & SSO Configuration Reference
 
 This document summarizes the production domain mapping, Cloudflare D1 binding, Worker routes, and brand configuration for **Bansify Store**.
 

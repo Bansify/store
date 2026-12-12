@@ -1,4 +1,4 @@
-# Bansify Store — Cloudflare D1 SQLite Migrations (`sql/`)
+# Bansify Store - Cloudflare D1 SQLite Migrations (`sql/`)
 
 This directory contains the idempotent SQLite migrations and official Gothwad ecosystem seeds for the **Bansify Store** **Cloudflare D1** database (`store`, `a3dc3e71-cf89-4e0a-89d1-693fcf6f227a`).
 
@@ -15,11 +15,11 @@ The Worker (`worker/src/db.ts` -> `ensureSchema(env.DB)`) automatically bootstra
 
 For manual bootstrap or verification:
 
-### Option A — Cloudflare Dashboard D1 Console
+### Option A - Cloudflare Dashboard D1 Console
 1. Open Cloudflare Dashboard → **Workers & Pages** → **D1 SQL database** → **`store`** (`a3dc3e71-cf89-4e0a-89d1-693fcf6f227a`).
 2. In the **Console** tab, paste the entire contents of `sql/00_d1_console_bootstrap.sql` and click **Execute**.
 
-### Option B — Wrangler CLI
+### Option B - Wrangler CLI
 ```bash
 cd worker
 npx wrangler d1 execute store --remote --file=../sql/01_store_schema.sql

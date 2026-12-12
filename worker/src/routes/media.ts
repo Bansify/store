@@ -90,7 +90,7 @@ export async function handleImageUpload(req: Request, env: Env): Promise<Respons
 
   if (!bytes || bytes.byteLength === 0) return err('bad_request', 'The image file is empty.', 400);
   if (bytes.byteLength > MAX_IMAGE_BYTES) {
-    return err('image_too_large', `Image is ${Math.round(bytes.byteLength / 1024)} KB — max allowed post-compression size is 400 KB.`, 413);
+    return err('image_too_large', `Image is ${Math.round(bytes.byteLength / 1024)} KB - max allowed post-compression size is 400 KB.`, 413);
   }
 
   const detectedMime = detectImageMagic(bytes);

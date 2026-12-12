@@ -12,7 +12,7 @@ import {
 } from '../lib/config';
 
 /**
- * Store App landing page (storeapp.*) — dedicated download page for the native Android client.
+ * Store App landing page (storeapp.*) - dedicated download page for the native Android client.
  * Brand and domain names come from shared/brand.ts rather than hardcoded strings.
  */
 export default function StoreAppLanding() {
@@ -27,7 +27,7 @@ export default function StoreAppLanding() {
 
   const highlights = [
     [Search, 'Find apps faster', 'Search by name, category, or developer. Top charts and curated collections are refreshed regularly.'],
-    [MessageSquareText, 'Reviews you can trust', 'Ratings and reviews from real users — and developers can reply directly.'],
+    [MessageSquareText, 'Reviews you can trust', 'Ratings and reviews from real users - and developers can reply directly.'],
     [ShieldCheck, 'Reviewed downloads', 'Every release is manually reviewed before publishing. SHA-256 fingerprints are shown when available, and users can report a problem at any time.'],
   ] as const;
 
@@ -61,7 +61,7 @@ export default function StoreAppLanding() {
                 <span className="bg-gradient-to-r from-emerald-300 to-teal-400 bg-clip-text text-transparent">in one place.</span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-neutral-400 sm:text-[17px]">
-                Download the {APP_NAME} Android app — Browser, Manager, TV Launcher, and new apps from independent
+                Download the {APP_NAME} Android app - Browser, Manager, TV Launcher, and new apps from independent
                 developers, delivered as direct APKs and connected to your {ECOSYSTEM_NAME} Account.
               </p>
 
@@ -152,7 +152,7 @@ export default function StoreAppLanding() {
           <div className="rounded-[28px] bg-gradient-to-br from-emerald-500/20 via-teal-500/10 to-transparent p-8 text-center ring-1 ring-emerald-400/20 sm:p-12">
             <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Are you a developer? Publish your app</h2>
             <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-300">
-              Upload your APK from the Developer Console — up to 50 MB on GitHub storefiles with live progress.
+              Upload your APK from the Developer Console - up to 50 MB on GitHub storefiles with live progress.
               After review, your app is live for everyone.
             </p>
             <a href={SITE_URLS.console}

@@ -1,4 +1,4 @@
-# 📐 ARCHITECTURE & SPECIFICATION — Bansify Store (`Bansify/store`)
+# 📐 ARCHITECTURE & SPECIFICATION - Bansify Store (`Bansify/store`)
 
 This document specifies the system architecture, decoupled startup model, Cloudflare D1 schema, API surface, authentication model, and storage design for **Bansify Store**.
 

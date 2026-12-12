@@ -142,7 +142,7 @@ export function Onboarding() {
           </div>
         ))}
       </div>
-      <Card title="Create your developer profile" desc="This is shown publicly on your app listings. You only need to do this once — there is no registration fee.">
+      <Card title="Create your developer profile" desc="This is shown publicly on your app listings. You only need to do this once - there is no registration fee.">
         <form className="space-y-5" onSubmit={(event) => { event.preventDefault(); if (saving) return; setSaving(true); setError(''); void registerDeveloper(form).then(() => navigate('/')).catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'Developer profile could not be created.')).finally(() => setSaving(false)); }}>
           {error && <p role="alert" className="rounded-lg border border-red-400/25 bg-red-500/[0.08] px-3.5 py-3 text-sm text-red-200">{error}</p>}
           <div className="grid gap-5 sm:grid-cols-2">
@@ -182,7 +182,7 @@ export function Dashboard({ navigate }: { navigate: (p: string) => void }) {
       <div className="mb-6 grid grid-cols-2 gap-3.5 xl:grid-cols-4">
         <StatCard label="Total apps" value={String(mine.length)} sub={`${mine.filter((a) => a.status === 'published').length} published`} icon={Smartphone} />
         <StatCard label="Total downloads" value={formatCount(totalDownloads)} sub="All time, all apps" icon={Download} />
-        <StatCard label="Average rating" value={avgRating ? avgRating.toFixed(1) : '—'} sub="Across rated apps" icon={Star} />
+        <StatCard label="Average rating" value={avgRating ? avgRating.toFixed(1) : '-'} sub="Across rated apps" icon={Star} />
         <StatCard label="Pending reviews" value={String(submissions.filter((s) => s.status === 'pending' && mine.some((a) => a.id === s.appId)).length)} sub="Waiting for admin approval" icon={FileUp} />
       </div>
 
@@ -205,7 +205,7 @@ export function Dashboard({ navigate }: { navigate: (p: string) => void }) {
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-neutral-500">
                       <span>{live ? `v${live.versionName}` : 'No release'}</span><span aria-hidden="true">·</span>
                       <span>{formatCount(a.downloadsCount)} downloads</span><span aria-hidden="true">·</span>
-                      <span className="flex items-center gap-1"><Star size={11} /> {a.ratingCount ? a.ratingAvg.toFixed(1) : '—'}</span>
+                      <span className="flex items-center gap-1"><Star size={11} /> {a.ratingCount ? a.ratingAvg.toFixed(1) : '-'}</span>
                     </span>
                     <span className="mt-1.5 block"><StatusBadge status={a.status} /></span>
                   </span>
@@ -231,10 +231,10 @@ export function Dashboard({ navigate }: { navigate: (p: string) => void }) {
                           <span className="block truncate text-xs text-neutral-500">{a.packageName}</span></span></span>
                       </td>
                       <td className="px-3 py-3 text-neutral-400">{categoryName(a.category)}</td>
-                      <td className="px-3 py-3 text-neutral-400">{live ? `v${live.versionName}` : '—'}</td>
+                      <td className="px-3 py-3 text-neutral-400">{live ? `v${live.versionName}` : '-'}</td>
                       <td className="px-3 py-3"><StatusBadge status={a.status} /></td>
                       <td className="px-3 py-3 text-right text-neutral-300">{formatCount(a.downloadsCount)}</td>
-                      <td className="px-3 py-3 text-right text-neutral-300">{a.ratingCount ? a.ratingAvg.toFixed(1) : '—'}</td>
+                      <td className="px-3 py-3 text-right text-neutral-300">{a.ratingCount ? a.ratingAvg.toFixed(1) : '-'}</td>
                       <td className="px-3 py-3"><ChevronRight size={16} className="text-neutral-600" /></td>
                     </tr>);})}
                 </tbody>

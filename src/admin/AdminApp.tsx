@@ -271,7 +271,7 @@ export default function AdminApp() {
                         </Button>
                         <Button variant="danger" size="sm"
                           onClick={() => {
-                            if (!(notes[s.id] ?? '').trim()) { show('Add a reviewer note before rejecting — the developer will see exactly that reason.', 'error'); return; }
+                            if (!(notes[s.id] ?? '').trim()) { show('Add a reviewer note before rejecting - the developer will see exactly that reason.', 'error'); return; }
                             void decideSubmission(s.id, false, notes[s.id]).then(() => show(`${s.appName} rejected with your note.`, 'success')).catch(fail);
                           }}>
                           <X size={16} /> Reject

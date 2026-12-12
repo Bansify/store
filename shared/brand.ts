@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-// BANSIFY STORE — Single source of truth for brand names and domains.
+// BANSIFY STORE - Single source of truth for brand names and domains.
 //
 // Rule: never hardcode domain names or brand labels in components, Worker
 // routes, or HTML. Everything resolves from here and can be overridden via

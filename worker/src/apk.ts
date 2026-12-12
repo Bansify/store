@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════
-// APK manifest auto-read (best-effort) — PLAN §8.5 / HANDOVER §6.2.4
+// APK manifest auto-read (best-effort) - PLAN §8.5 / HANDOVER §6.2.4
 //
 // An APK is a ZIP archive. Its AndroidManifest.xml is Android binary
 // XML (AXML), not plain text. This module:
@@ -198,7 +198,7 @@ function parseBinaryXml(bytes: Uint8Array): ApkManifest {
 }
 
 /**
- * Best-effort manifest read from raw APK bytes. Never throws — any
+ * Best-effort manifest read from raw APK bytes. Never throws - any
  * problem returns the empty/partial manifest so upload flows can fall
  * back to the manual version fields in the console form.
  */

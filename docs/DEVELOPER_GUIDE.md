@@ -1,4 +1,4 @@
-# 🧑‍💻 DEVELOPER GUIDE — Publishing Android Apps on Bansify Store
+# 🧑‍💻 DEVELOPER GUIDE - Publishing Android Apps on Bansify Store
 
 Anyone with a **Gothwad Account** can publish Android apps and games on **Bansify Store** for free.
 
@@ -16,11 +16,11 @@ Anyone with a **Gothwad Account** can publish Android apps and games on **Bansif
 
 1. Click **Create app** and enter:
    - **App Name**
-   - **Package Name** (e.g. `com.example.myapp` — must be unique and cannot be changed once created)
+   - **Package Name** (e.g. `com.example.myapp` - must be unique and cannot be changed once created)
    - **Kind** (`app` or `game`) and **Category**
 2. Fill out the store listing details:
    - **Short Description** and **Full Description**
-   - **App Icon** (512×512 PNG/JPG/WebP) and **3–8 Screenshots** (automatically compressed in the browser to `<= 380 KB` WebP and served via D1 `store_images` + Cloudflare Edge Cache CDN `/api/images/:id`)
+   - **App Icon** (512×512 PNG/JPG/WebP) and **3-8 Screenshots** (automatically compressed in the browser to `<= 380 KB` WebP and served via D1 `store_images` + Cloudflare Edge Cache CDN `/api/images/:id`)
    - **Privacy Policy URL** and **Support Email**
 
 ---
